@@ -14,16 +14,6 @@ local starbird = {
   { "            ▀▀     ▀█▀     ▀▀", "SabinePurple" },
 }
 
-local name = "Nim"
-
--- { from hour, before, who, after }
-local greetings = {
-  { 5, "Good morning, ", name, "." },
-  { 12, "Afternoon, ", "Spectre-5", "." },
-  { 17, "Evening, ", name, "." },
-  { 22, "Working late, ", name, "?" },
-}
-
 local function header()
   local items = {}
   for i, line in ipairs(starbird) do
@@ -40,20 +30,14 @@ local function header()
 end
 
 local function greeting()
-  local hour = tonumber(os.date("%H"))
-  local g = greetings[#greetings] -- before 5am it's still late
-  for _, candidate in ipairs(greetings) do
-    if hour >= candidate[1] then
-      g = candidate
-    end
-  end
+  local g = require("sabine.greetings").pick()
   return {
     align = "center",
     padding = 2,
     text = {
-      { g[2], hl = "SabineOrange" },
-      { g[3], hl = "SabineMagenta" },
-      { g[4], hl = "SabineOrange" },
+      { g[1], hl = "SabineOrange" },
+      { g[2], hl = "SabineMagenta" },
+      { g[3], hl = "SabineOrange" },
     },
   }
 end
