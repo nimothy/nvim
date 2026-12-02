@@ -3,7 +3,7 @@ local M = {}
 
 -- Real files only: no directories, no special buffers, and no empty unnamed buffers
 -- (e.g. the one `nvim .` leaves behind) unless something has been typed into them.
-local function shown(buf)
+function M.shown(buf)
   if not vim.bo[buf].buflisted or vim.bo[buf].buftype ~= "" then
     return false
   end
@@ -16,7 +16,7 @@ local function shown(buf)
 end
 
 local function listed()
-  return vim.tbl_filter(shown, vim.api.nvim_list_bufs())
+  return vim.tbl_filter(M.shown, vim.api.nvim_list_bufs())
 end
 
 -- Buffers that share a filename get their parent dir so they can be told apart.

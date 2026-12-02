@@ -99,6 +99,14 @@ require("snacks").setup({
       explorer = { hidden = true, ignored = false },
       files = { hidden = true },
       grep = { hidden = true },
+      -- same buffers as the tabline
+      buffers = {
+        filter = {
+          filter = function(item)
+            return require("config.tabline").shown(item.buf)
+          end,
+        },
+      },
     },
   },
 
