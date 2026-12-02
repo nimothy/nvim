@@ -14,14 +14,22 @@ local starbird = {
   { "            ▀▀     ▀█▀     ▀▀", "SabinePurple" },
 }
 
+local name = "Nim"
+
+-- { from hour, before, who, after }
+local greetings = {
+  { 5, "Good morning, ", name, "." },
+  { 12, "Afternoon, ", "Spectre-5", "." },
+  { 17, "Evening, ", name, "." },
+  { 22, "Working late, ", name, "?" },
+}
+
 local function header()
-  local width = 0
-  for _, line in ipairs(starbird) do
-    width = math.max(width, vim.fn.strdisplaywidth(line[1]))
-  end
   local items = {}
   for i, line in ipairs(starbird) do
-    local text = line[1] .. string.rep(" ", width - vim.fn.strdisplaywidth(line[1]))
+    -- mirror the indent on the right so each line centres on the bird, not the block
+    local indent = line[1]:match("^ *")
+    local text = line[1] .. indent
     items[#items + 1] = {
       text = { { text, hl = line[2] } },
       align = "center",
@@ -29,6 +37,25 @@ local function header()
     }
   end
   return items
+end
+
+local function greeting()
+  local hour = tonumber(os.date("%H"))
+  local g = greetings[#greetings] -- before 5am it's still late
+  for _, candidate in ipairs(greetings) do
+    if hour >= candidate[1] then
+      g = candidate
+    end
+  end
+  return {
+    align = "center",
+    padding = 2,
+    text = {
+      { g[2], hl = "SabineOrange" },
+      { g[3], hl = "SabineMagenta" },
+      { g[4], hl = "SabineOrange" },
+    },
+  }
 end
 
 local function footer()
@@ -92,7 +119,7 @@ require("snacks").setup({
     },
     sections = {
       header,
-      { text = { { "S A B I N E", hl = "SabineOrange" } }, align = "center", padding = 2 },
+      greeting,
       { section = "keys", gap = 1, padding = 2 },
       footer,
     },
