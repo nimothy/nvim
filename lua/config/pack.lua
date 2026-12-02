@@ -38,6 +38,7 @@ vim.pack.add({
   gh("folke/trouble.nvim"),
   gh("lewis6991/gitsigns.nvim"),
   gh("MagicDuck/grug-far.nvim"),
+  gh("MeanderingProgrammer/render-markdown.nvim"),
 
   -- between sessions
   gh("folke/persistence.nvim"),

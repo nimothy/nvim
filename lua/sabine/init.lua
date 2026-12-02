@@ -275,6 +275,26 @@ function M.groups(p)
     StHint = { fg = p.teal, bg = p.bg1 },
     StLsp = { fg = p.teal, bg = p.bg1 },
 
+    -- render-markdown
+    RenderMarkdownH1Bg = { bg = p.h1 },
+    RenderMarkdownH2Bg = { bg = p.h2 },
+    RenderMarkdownH3Bg = { bg = p.h3 },
+    RenderMarkdownH4Bg = { bg = p.h4 },
+    RenderMarkdownH5Bg = { bg = p.h5 },
+    RenderMarkdownH6Bg = { bg = p.h6 },
+    RenderMarkdownCode = { bg = p.bg1 },
+    RenderMarkdownCodeInline = { fg = p.teal, bg = p.bg1 },
+    RenderMarkdownCodeBorder = { bg = p.bg2 },
+    RenderMarkdownBullet = { fg = p.orange },
+    RenderMarkdownDash = { fg = p.border },
+    RenderMarkdownQuote = { fg = p.purple },
+    RenderMarkdownChecked = { fg = p.lime },
+    RenderMarkdownUnchecked = { fg = p.muted },
+    RenderMarkdownTodo = { fg = p.yellow },
+    RenderMarkdownTableHead = { fg = p.magenta },
+    RenderMarkdownTableRow = { fg = p.border },
+    RenderMarkdownLink = { fg = p.blue },
+
     -- grug-far
     GrugFarResultsMatch = { fg = p.bg0, bg = p.orange, bold = true },
     GrugFarResultsMatchAdded = { fg = p.lime, bg = p.diff_add },

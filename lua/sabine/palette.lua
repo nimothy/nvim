@@ -32,6 +32,12 @@ return {
   diff_change = "#1a2036",
   diff_delete = "#341520",
   diff_text = "#28335a",
+  h1 = "#2b1222",
+  h2 = "#2b1a0f",
+  h3 = "#2a2410",
+  h4 = "#1b2614",
+  h5 = "#0f2627",
+  h6 = "#1f1733",
 
   -- accent per mode
   modes = {

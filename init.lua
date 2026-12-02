@@ -16,6 +16,7 @@ require("plugins.completion")
 require("plugins.format")
 require("plugins.whichkey")
 require("plugins.session")
+require("plugins.markdown")
 
 require("config.keymaps")
 require("config.autocmds")
