@@ -21,6 +21,14 @@ o.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 o.fillchars = { eob = " ", fold = " ", foldopen = "\u{f078}", foldclose = "\u{f054}", foldsep = " ", diff = "╱" }
 o.shortmess:append({ I = true, c = true, W = true })
 o.smoothscroll = true
+o.guicursor = table.concat({
+  "n:block-CursorNormal",
+  "v:block-CursorVisual",
+  "c:block-CursorCommand",
+  "i-ci-ve:ver25-CursorInsert",
+  "r-cr-o:hor20-CursorReplace",
+  "t:block-TermCursor",
+}, ",")
 o.wrap = false
 o.linebreak = true
 
