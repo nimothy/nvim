@@ -71,15 +71,58 @@ Optional. Anything missing is skipped quietly:
 | Terraform | `terraform fmt` |
 | [cursor-agent](https://cursor.com/cli) | `<leader>aa` |
 
+### Quick setup
+
+Install the requirements, then follow [Install](#install). Each block covers everything in the first table, plus a clipboard tool.
+
 **Fedora**
 
 ```sh
-sudo dnf install neovim git gcc make curl unzip ripgrep fd-find lazygit tree-sitter-cli nodejs npm python3
+sudo dnf install neovim git gcc make curl unzip ripgrep fd-find lazygit tree-sitter-cli nodejs npm python3 wl-clipboard
 ```
 
-**Ubuntu and Debian:** the packaged Neovim is usually too old, so install it from the [Neovim releases](https://github.com/neovim/neovim/releases) instead.
-Install `tree-sitter` from its [releases](https://github.com/tree-sitter/tree-sitter/releases) and `lazygit` from [its repo](https://github.com/jesseduffield/lazygit#installation).
+**Ubuntu and Debian**
+
+The packaged Neovim, tree-sitter and lazygit are too old or missing, so they come from their GitHub releases (x86_64 shown; use the `arm64` builds on ARM).
+
+```sh
+sudo apt update
+sudo apt install -y git gcc make curl unzip ripgrep fd-find nodejs npm python3-venv wl-clipboard xclip
+
+# Neovim 0.12+
+curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
+sudo rm -rf /opt/nvim-linux-x86_64 && sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
+sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
+
+# tree-sitter CLI
+curl -L https://github.com/tree-sitter/tree-sitter/releases/latest/download/tree-sitter-linux-x64.gz | gunzip > tree-sitter
+sudo install -m 755 tree-sitter /usr/local/bin/
+
+# lazygit
+LAZYGIT_VERSION=$(curl -s https://api.github.com/repos/jesseduffield/lazygit/releases/latest | grep -Po '"tag_name": *"v\K[^"]*')
+curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/download/v${LAZYGIT_VERSION}/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
+tar xf lazygit.tar.gz lazygit && sudo install lazygit /usr/local/bin/
+```
+
 The `fd` package installs as `fdfind`, and snacks picks that up automatically.
+
+**NixOS**
+
+Needs NixOS 26.05 or unstable: 25.11 ships Neovim 0.11 and tree-sitter 0.25, which are too old.
+Add this to `configuration.nix` and run `sudo nixos-rebuild switch`:
+
+```nix
+environment.systemPackages = with pkgs; [
+  neovim git gcc gnumake curl unzip ripgrep fd lazygit tree-sitter nodejs python3 wl-clipboard
+];
+
+# Mason downloads prebuilt language servers and formatters, which expect a normal
+# Linux dynamic loader. nix-ld provides one.
+programs.nix-ld.enable = true;
+```
+
+Anything already on `PATH` is used instead of installing it with mason, so you can put language servers in that list too (for example `lua-language-server`, `rust-analyzer`, `basedpyright`).
+If home-manager manages `~/.config/nvim`, point it at this repo or leave that path out of home-manager.
 
 ### Clipboard
 
