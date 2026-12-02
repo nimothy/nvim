@@ -34,6 +34,8 @@ local function set_mode_accent()
   vim.api.nvim_set_hl(0, "StMode", { fg = p.bg0, bg = color, bold = true })
   vim.api.nvim_set_hl(0, "StModeEdge", { fg = color, bg = p.bg1 })
   vim.api.nvim_set_hl(0, "StModeText", { fg = color, bg = p.bg1, bold = true })
+  vim.api.nvim_set_hl(0, "BufLineEdge", { fg = color, bg = p.bg0 })
+  vim.api.nvim_set_hl(0, "BufLineActiveNum", { fg = color, bg = p.bg0, bold = true })
 end
 
 function M.groups(p)
@@ -275,6 +277,13 @@ function M.groups(p)
     StHint = { fg = p.teal, bg = p.bg1 },
     StLsp = { fg = p.teal, bg = p.bg1 },
 
+    -- tabline (BufLineEdge / BufLineActiveNum are set per mode)
+    BufLine = { fg = p.muted, bg = p.bg0 },
+    BufLineNum = { fg = p.line_nr, bg = p.bg0 },
+    BufLineActive = { fg = p.fg, bg = p.bg0, bold = true },
+    BufLineFill = { bg = p.bg0 },
+    BufLineModified = { fg = p.magenta, bg = p.bg0 },
+
     -- render-markdown
     RenderMarkdownH1Bg = { bg = p.h1 },
     RenderMarkdownH2Bg = { bg = p.h2 },
@@ -452,6 +461,7 @@ function M.load()
     callback = function()
       set_mode_accent()
       vim.cmd.redrawstatus()
+      vim.cmd.redrawtabline()
     end,
   })
   vim.api.nvim_create_autocmd("ColorSchemePre", {
