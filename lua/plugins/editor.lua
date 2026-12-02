@@ -26,6 +26,8 @@ require("flash").setup({
   modes = { search = { enabled = false } },
 })
 
+require("grug-far").setup({ headerMaxWidth = 80 })
+
 require("trouble").setup({
   focus = true,
   modes = {

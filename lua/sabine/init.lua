@@ -275,6 +275,15 @@ function M.groups(p)
     StHint = { fg = p.teal, bg = p.bg1 },
     StLsp = { fg = p.teal, bg = p.bg1 },
 
+    -- grug-far
+    GrugFarResultsMatch = { fg = p.bg0, bg = p.orange, bold = true },
+    GrugFarResultsMatchAdded = { fg = p.lime, bg = p.diff_add },
+    GrugFarResultsMatchRemoved = { fg = p.red, bg = p.diff_delete, strikethrough = true },
+    GrugFarResultsPath = { fg = p.blue, bold = true },
+    GrugFarResultsLineNr = { fg = p.line_nr },
+    GrugFarInputLabel = { fg = p.magenta, bold = true },
+    GrugFarHelpHeader = { fg = p.muted },
+
     -- blink.cmp
     BlinkCmpMenu = "Pmenu",
     BlinkCmpMenuBorder = { fg = p.border, bg = p.bg1 },

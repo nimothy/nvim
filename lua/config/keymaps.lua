@@ -65,7 +65,14 @@ map("n", "<leader>sk", pick("keymaps"), { desc = "Keymaps" })
 map("n", "<leader>sd", pick("diagnostics"), { desc = "Diagnostics" })
 map("n", "<leader>ss", pick("lsp_symbols"), { desc = "Symbols" })
 map("n", "<leader>sS", pick("lsp_workspace_symbols"), { desc = "Workspace symbols" })
-map("n", "<leader>sr", pick("resume"), { desc = "Resume last search" })
+map("n", "<leader>sR", pick("resume"), { desc = "Resume last search" })
+map({ "n", "x" }, "<leader>sr", function()
+  local ext = vim.bo.buftype == "" and vim.fn.expand("%:e")
+  require("grug-far").open({
+    transient = true,
+    prefills = { filesFilter = ext and ext ~= "" and "*." .. ext or nil },
+  })
+end, { desc = "Search and replace" })
 map("n", "<leader>su", pick("undo"), { desc = "Undo history" })
 map("n", "<leader>sn", function() Snacks.notifier.show_history() end, { desc = "Notifications" })
 map("n", "<leader>uC", pick("colorschemes"), { desc = "Colorschemes" })
