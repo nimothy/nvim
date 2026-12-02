@@ -52,10 +52,14 @@ end
 
 local function file(buf)
   local name = vim.api.nvim_buf_get_name(buf)
+  local buftype = vim.bo[buf].buftype
+  if buftype == "nofile" or buftype == "prompt" then
+    return ""
+  end
   if name == "" then
     return hl("StDim", "[scratch]")
   end
-  if vim.bo[buf].buftype == "terminal" then
+  if buftype == "terminal" then
     return hl("StHint", "\u{f489} ") .. hl("StFile", name:match("^term://.-//%d+:(.*)$") or name)
   end
   local rel = vim.fn.fnamemodify(name, ":~:.")
@@ -112,7 +116,7 @@ function M.render()
   local right = vim.tbl_filter(function(s) return s ~= "" end, {
     diagnostics(buf),
     lsp(buf),
-    hl("StDim", vim.bo[buf].filetype),
+    vim.bo[buf].buftype == "" and hl("StDim", vim.bo[buf].filetype) or "",
     position(),
   })
 
