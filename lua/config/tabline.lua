@@ -1,4 +1,4 @@
--- Handwritten buffer line, numbered in the order Shift+h/l walks through it.
+-- Handwritten buffer line. Each listed buffer is numbered so <leader>b1..9 can reach it.
 local M = {}
 
 -- Real files only: no directories, no special buffers, and no empty unnamed buffers
@@ -65,6 +65,15 @@ function M.click(buf)
   vim.cmd.buffer(buf)
 end
 
+---@param n integer position in the line; 0 is the last buffer
+function M.go(n)
+  local bufs = listed()
+  local buf = bufs[n == 0 and #bufs or n]
+  if buf then
+    vim.cmd.buffer(buf)
+  end
+end
+
 ---@param delta integer 1 for next, -1 for previous; wraps around
 function M.step(delta)
   local bufs = listed()
@@ -86,6 +95,62 @@ end
 vim.o.showtabline = 2
 vim.o.tabline = "%!v:lua.require'config.tabline'.render()"
 
+-- <leader>b1..9 only exist while there's a buffer in that slot, so which-key
+-- (with `real = true`) lists just the open files; <leader>b0 is always the last one.
+local mapped = {}
+
+local function sync()
+  local count = #listed()
+  for i = 0, 9 do
+    local want = i == 0 and count > 0 or i <= count
+    local lhs = "<leader>b" .. i
+    if want and not mapped[i] then
+      vim.keymap.set("n", lhs, function() M.go(i) end, { desc = i == 0 and "Last buffer" or "Buffer " .. i })
+      mapped[i] = true
+    elseif not want and mapped[i] then
+      pcall(vim.keymap.del, "n", lhs)
+      mapped[i] = nil
+    end
+  end
+end
+
+sync()
+vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete", "BufWipeout", "BufEnter", "BufModifiedSet", "BufFilePost" }, {
+  group = vim.api.nvim_create_augroup("sabine.tabline", { clear = true }),
+  callback = function()
+    vim.schedule(sync)
+  end,
+})
+
+local function slot(n)
+  local bufs = listed()
+  local buf = bufs[n == 0 and #bufs or n]
+  return buf, buf and labels(bufs)[buf]
+end
+
+local wk_spec = {}
+for i = 0, 9 do
+  wk_spec[#wk_spec + 1] = {
+    "<leader>b" .. i,
+    real = true,
+    desc = function()
+      local _, label = slot(i)
+      return label or ""
+    end,
+    icon = function()
+      local buf = slot(i)
+      if not buf then
+        return ""
+      end
+      local icon, hl = MiniIcons.get("file", vim.api.nvim_buf_get_name(buf))
+      return { icon = icon, hl = hl }
+    end,
+  }
+end
+require("which-key").add(wk_spec)
+
+vim.keymap.set("n", "<leader>bh", function() M.step(-1) end, { desc = "Prev buffer" })
+vim.keymap.set("n", "<leader>bl", function() M.step(1) end, { desc = "Next buffer" })
 vim.keymap.set("n", "<S-h>", function() M.step(-1) end, { desc = "Prev buffer" })
 vim.keymap.set("n", "<S-l>", function() M.step(1) end, { desc = "Next buffer" })
 

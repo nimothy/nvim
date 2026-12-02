@@ -37,7 +37,7 @@ map("n", "<C-Down>", "<cmd>resize -2<CR>")
 map("n", "<C-Left>", "<cmd>vertical resize -2<CR>")
 map("n", "<C-Right>", "<cmd>vertical resize +2<CR>")
 
--- buffers (<S-h>/<S-l> live in tabline.lua)
+-- buffers (<S-h>/<S-l> and <leader>b1..9 live in tabline.lua)
 map("n", "<leader>bb", "<cmd>e #<CR>", { desc = "Alternate buffer" })
 map("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete buffer" })
 map("n", "<leader>bo", function() Snacks.bufdelete.other() end, { desc = "Delete other buffers" })
