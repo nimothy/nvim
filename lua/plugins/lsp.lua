@@ -118,6 +118,21 @@ vim.diagnostic.config({
   },
 })
 
+-- Neovim 0.12 won't repaint lines that already drew an empty hint response for
+-- the same buffer version, so hints sent once the server finishes indexing stay
+-- hidden until the first edit. A refresh clears that state.
+local hinted = {}
+local on_hints = vim.lsp.handlers["textDocument/inlayHint"]
+vim.lsp.handlers["textDocument/inlayHint"] = function(err, result, ctx, ...)
+  local ret = on_hints(err, result, ctx, ...)
+  local key = ctx.bufnr .. ":" .. ctx.client_id
+  if not err and result and #result > 0 and not hinted[key] then
+    hinted[key] = true
+    vim.lsp.inlay_hint.on_refresh(nil, nil, ctx)
+  end
+  return ret
+end
+
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("sabine.lsp", { clear = true }),
   callback = function(ev)
