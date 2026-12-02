@@ -230,3 +230,12 @@ Most keys match LazyVim.
 - **Language servers:** the `servers` table in `lua/plugins/lsp.lua`, using lspconfig names mapped to mason packages.
 
 Files use LF line endings, which `.gitattributes` enforces.
+
+## License
+
+Copyright (C) 2026 Nim Anderson
+
+[GPL-3.0-or-later](LICENSE). You can use, change and share this config, but anything you distribute that's built from it has to stay under the GPL, with its source available.
+The plugins it installs keep their own licenses.
+
+Sabine Wren, the Starbird and *Star Wars Rebels* belong to Lucasfilm. This is a fan project with no connection to them.
