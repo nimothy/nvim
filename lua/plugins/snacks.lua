@@ -63,6 +63,8 @@ require("snacks").setup({
   statuscolumn = { enabled = true },
   scroll = { enabled = true },
   explorer = { enabled = true, replace_netrw = true },
+  -- Needs Kitty, Ghostty or WezTerm (no inline images in WezTerm); a no-op in Alacritty and Zellij
+  image = { enabled = true },
   lazygit = { configure = true },
 
   notifier = {

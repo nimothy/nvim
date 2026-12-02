@@ -70,6 +70,7 @@ Optional. Anything missing is skipped quietly:
 | rustup | `rustfmt` (mason installs rust-analyzer itself) |
 | Terraform | `terraform fmt` |
 | [cursor-agent](https://cursor.com/cli) | `<leader>aa` |
+| ImageMagick, and Kitty, Ghostty or WezTerm | Images in the picker preview, image files, and Markdown. See [Images](#images) |
 
 ### Quick setup
 
@@ -78,7 +79,7 @@ Install the requirements, then follow [Install](#install). Each block covers eve
 **Fedora**
 
 ```sh
-sudo dnf install neovim git gcc make curl unzip ripgrep fd-find lazygit tree-sitter-cli nodejs npm python3 wl-clipboard
+sudo dnf install neovim git gcc make curl unzip ripgrep fd-find lazygit tree-sitter-cli nodejs npm python3 wl-clipboard ImageMagick
 ```
 
 **Ubuntu and Debian**
@@ -87,7 +88,7 @@ The packaged Neovim, tree-sitter and lazygit are too old or missing, so they com
 
 ```sh
 sudo apt update
-sudo apt install -y git gcc make curl unzip ripgrep fd-find nodejs npm python3-venv wl-clipboard xclip
+sudo apt install -y git gcc make curl unzip ripgrep fd-find nodejs npm python3-venv wl-clipboard xclip imagemagick
 
 # Neovim 0.12+
 curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
@@ -113,7 +114,7 @@ Add this to `configuration.nix` and run `sudo nixos-rebuild switch`:
 
 ```nix
 environment.systemPackages = with pkgs; [
-  neovim git gcc gnumake curl unzip ripgrep fd lazygit tree-sitter nodejs python3 wl-clipboard
+  neovim git gcc gnumake curl unzip ripgrep fd lazygit tree-sitter nodejs python3 wl-clipboard imagemagick
 ];
 
 # Mason downloads prebuilt language servers and formatters, which expect a normal
@@ -131,6 +132,17 @@ Neovim's registers stay separate from the system clipboard. `<leader>y` and `<le
 - **WSL:** `win32yank.exe` must be on the Windows `PATH`. It ships with Neovim for Windows, or install it with `winget install equalsraf.win32yank`.
 - **SSH or Zellij:** OSC 52, so copying lands on the local machine's clipboard. Alacritty ignores OSC 52 paste requests, so paste from the local machine with the terminal's own paste key.
 - **Native Linux:** Neovim's own detection. Install `wl-clipboard` (Wayland) or `xclip` (X11).
+
+### Images
+
+[snacks.image](https://github.com/folke/snacks.nvim/blob/main/docs/image.md) shows images in the picker preview, when you open an image file, and in Markdown.
+The terminal has to draw them, so it only works in a terminal with the Kitty graphics protocol:
+
+- **Kitty and Ghostty:** everything, including images inline in Markdown.
+- **WezTerm:** previews, image files and floating images over Markdown links, but not inline.
+- **Alacritty, Windows Terminal and Zellij:** no images. Nothing breaks: image files open as plain buffers.
+
+Inside tmux, snacks turns on `allow-passthrough` itself. Run `:checkhealth snacks` to see what it found.
 
 ### Install
 
