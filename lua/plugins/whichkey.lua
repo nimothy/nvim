@@ -16,6 +16,7 @@ wk.add({
   { "<leader>q", group = "quit" },
   { "<leader>s", group = "search" },
   { "<leader>u", group = "ui" },
+  { "<leader>w", proxy = "<c-w>", group = "windows" },
   { "<leader>x", group = "diagnostics" },
   { "gs", group = "surround" },
   { "[", group = "prev" },
