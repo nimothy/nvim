@@ -1,0 +1,100 @@
+-- The Starbird Sabine painted across the Ghost, top to bottom in her colours.
+local starbird = {
+  { "     ▄                             ▄", "SabineYellow" },
+  { "    ▐█▄                           ▄█▌", "SabineYellow" },
+  { "    ▐███▄          ▄█▄          ▄███▌", "SabineOrange" },
+  { "     ████▄        █████        ▄████", "SabineOrange" },
+  { "     ▐█████▄     ▀█████▀     ▄█████▌", "SabineOrange" },
+  { "      ▀███████▄▄  ▐███▌  ▄▄███████▀", "SabineMagenta" },
+  { "        ▀███████████████████████▀", "SabineMagenta" },
+  { "           ▀▀███████████████▀▀", "SabineMagenta" },
+  { "               ▐█████████▌", "SabinePurple" },
+  { "              ▄███▀▐█▌▀███▄", "SabinePurple" },
+  { "             ███▀  ▐█▌  ▀███", "SabinePurple" },
+  { "            ▀▀     ▀█▀     ▀▀", "SabinePurple" },
+}
+
+local function header()
+  local width = 0
+  for _, line in ipairs(starbird) do
+    width = math.max(width, vim.fn.strdisplaywidth(line[1]))
+  end
+  local items = {}
+  for i, line in ipairs(starbird) do
+    local text = line[1] .. string.rep(" ", width - vim.fn.strdisplaywidth(line[1]))
+    items[#items + 1] = {
+      text = { { text, hl = line[2] } },
+      align = "center",
+      padding = i == #starbird and 1 or 0,
+    }
+  end
+  return items
+end
+
+local function footer()
+  local ms = (vim.uv.hrtime() - vim.g.start_time) / 1e6
+  return {
+    align = "center",
+    text = {
+      { ("%d plugins"):format(#vim.pack.get()), hl = "SabinePurple" },
+      { "  \u{2022}  ", hl = "SabineMuted" },
+      { ("%.0fms"):format(ms), hl = "SabineTeal" },
+    },
+  }
+end
+
+require("snacks").setup({
+  bigfile = { enabled = true },
+  quickfile = { enabled = true },
+  input = { enabled = true },
+  words = { enabled = true },
+  scope = { enabled = true },
+  statuscolumn = { enabled = true },
+  scroll = { enabled = true },
+  explorer = { enabled = true, replace_netrw = true },
+  lazygit = { configure = true },
+
+  notifier = {
+    enabled = true,
+    style = "fancy",
+    timeout = 3000,
+  },
+
+  indent = {
+    enabled = true,
+    animate = { duration = { step = 15, total = 250 } },
+  },
+
+  picker = {
+    enabled = true,
+    prompt = "\u{f054} ",
+    sources = {
+      explorer = { hidden = true, ignored = false },
+      files = { hidden = true },
+      grep = { hidden = true },
+    },
+  },
+
+  dashboard = {
+    enabled = true,
+    preset = {
+      keys = {
+        { icon = "\u{f002} ", key = "f", desc = "Find file", action = ":lua Snacks.dashboard.pick('files')" },
+        { icon = "\u{f016} ", key = "n", desc = "New file", action = ":ene | startinsert" },
+        { icon = "\u{f15c} ", key = "g", desc = "Grep", action = ":lua Snacks.dashboard.pick('live_grep')" },
+        { icon = "\u{f1da} ", key = "r", desc = "Recent files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+        { icon = "\u{e725} ", key = "l", desc = "Lazygit", action = ":lua Snacks.lazygit()" },
+        { icon = "\u{f06a9} ", key = "a", desc = "Agent", action = ":lua require('config.agent').toggle()" },
+        { icon = "\u{f013} ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', { cwd = vim.fn.stdpath('config') })" },
+        { icon = "\u{f021} ", key = "u", desc = "Update plugins", action = ":lua vim.pack.update()" },
+        { icon = "\u{f08b} ", key = "q", desc = "Quit", action = ":qa" },
+      },
+    },
+    sections = {
+      header,
+      { text = { { "S A B I N E", hl = "SabineOrange" } }, align = "center", padding = 2 },
+      { section = "keys", gap = 1, padding = 2 },
+      footer,
+    },
+  },
+})
