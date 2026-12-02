@@ -4,6 +4,14 @@ A Neovim config of my own, themed on Sabine Wren from *Star Wars Rebels*: Mandal
 It replaces LazyVim. Every plugin is one I chose, and the colorscheme, statusline, tabline, dashboard greetings and incremental selection are all handwritten.
 It starts in about 35ms with 16 plugins.
 
+![Dashboard: the Starbird, a greeting for the time of day, and startup time](assets/dashboard.png)
+
+![Editing Lua with the explorer open, inlay hints and the mode-coloured statusline](assets/editor.png)
+
+| Completion with docs | Picker with preview |
+|---|---|
+| ![blink.cmp completion menu and documentation in insert mode](assets/completion.png) | ![snacks file picker with a live preview](assets/picker.png) |
+
 > [!WARNING]
 > **This repo is public.** Before you commit, check that nothing in the change is:
 >
@@ -122,6 +130,7 @@ lua/config/
   tabline.lua             handwritten buffer line + <leader>b jumps
   agent.lua               cursor-agent split
 lua/plugins/              one file of setup per plugin or area
+assets/                   README screenshots
 ```
 
 ## Keys worth knowing
