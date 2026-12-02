@@ -37,4 +37,7 @@ vim.pack.add({
   gh("folke/which-key.nvim"),
   gh("folke/trouble.nvim"),
   gh("lewis6991/gitsigns.nvim"),
+
+  -- between sessions
+  gh("folke/persistence.nvim"),
 }, { confirm = false })

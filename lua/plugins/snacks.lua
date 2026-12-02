@@ -110,6 +110,7 @@ require("snacks").setup({
         { icon = "\u{f016} ", key = "n", desc = "New file", action = ":ene | startinsert" },
         { icon = "\u{f15c} ", key = "g", desc = "Grep", action = ":lua Snacks.dashboard.pick('live_grep')" },
         { icon = "\u{f1da} ", key = "r", desc = "Recent files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+        { icon = "\u{f0c7} ", key = "s", desc = "Restore session", section = "session" },
         { icon = "\u{e725} ", key = "l", desc = "Lazygit", action = ":lua Snacks.lazygit()" },
         { icon = "\u{f06a9} ", key = "a", desc = "Agent", action = ":lua require('config.agent').toggle()" },
         { icon = "\u{f013} ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', { cwd = vim.fn.stdpath('config') })" },
