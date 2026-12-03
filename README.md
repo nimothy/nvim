@@ -207,6 +207,10 @@ Most keys match LazyVim.
 | `<leader>wh/j/k/l` | Move between windows (`Ctrl+h/j/k/l` too, unless Zellij takes them) |
 | `gd`, `gr`, `gI`, `gy`, `K` | Definition, references, implementation, type, hover |
 | `<leader>ca`, `<leader>cr`, `<leader>cf` | Code action, rename, format |
+| `<leader>fn`, `<leader>cR` | New file, rename the current file (updates imports via LSP) |
+| `]e` / `[e`, `]w` / `[w` | Next / previous error, warning |
+| `<leader>.` / `<leader>S` | Scratch buffer / pick a scratch buffer |
+| `<leader>uz` / `<leader>uZ` | Zen mode / zoom the window |
 | `<leader>xx` | Diagnostics (trouble) |
 | `<leader>gg` | Lazygit |
 | `]h` / `[h`, `<leader>gh…` | Git hunks: jump, stage, reset, preview, blame |
