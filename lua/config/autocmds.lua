@@ -3,6 +3,11 @@ local function augroup(name)
 end
 local autocmd = vim.api.nvim_create_autocmd
 
+-- `nvim some/dir` works from that dir, so :w, pickers, grep and sessions are relative to it
+if vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
+  vim.cmd.cd(vim.fn.fnameescape(vim.fn.argv(0)))
+end
+
 autocmd("TextYankPost", {
   group = augroup("yank"),
   callback = function()
