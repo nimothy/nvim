@@ -126,6 +126,14 @@ programs.nix-ld.enable = true;
 Anything already on `PATH` is used instead of installing it with mason, so you can put language servers in that list too (for example `lua-language-server`, `rust-analyzer`, `basedpyright`).
 If home-manager manages `~/.config/nvim`, point it at this repo or leave that path out of home-manager.
 
+To try it on a machine with Nix, without touching an existing `~/.config/nvim`:
+
+```sh
+nix run github:nimothy/nvim
+```
+
+That puts Neovim, `nixd`, `nixfmt`, and the other tools on `PATH`, and uses `~/.config/sabine`. The first launch still clones the plugins and builds the parsers.
+
 ### Clipboard
 
 Neovim's registers stay separate from the system clipboard. `<leader>y` and `<leader>p` use the system clipboard, and `lua/config/clipboard.lua` works out how:
