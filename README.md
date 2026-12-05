@@ -42,7 +42,7 @@ It starts in about 35ms with 16 plugins.
 | AI | `cursor-agent` in a split on the right |
 | Statusline, tabline | Handwritten, no plugin |
 
-Languages: Lua, TypeScript/JavaScript, Python, Go, Rust, C/C++, C#, HTML/CSS, JSON, YAML, Terraform, Docker, Bash and Markdown.
+Languages: Lua, TypeScript/JavaScript, Python, Go, Rust, C/C++, C#, HTML/CSS, JSON, YAML, Nix, Terraform, Docker, Bash and Markdown.
 
 ## Setting up a new machine
 
@@ -69,6 +69,7 @@ Optional. Anything missing is skipped quietly:
 | Go | `gopls`, `gofmt` |
 | rustup | `rustfmt` (mason installs rust-analyzer itself) |
 | Terraform | `terraform fmt` |
+| Nix | `nixd` and `nixfmt`. Mason does not ship `nixd`, so install both yourself |
 | [cursor-agent](https://cursor.com/cli) | `<leader>aa` |
 | ImageMagick, and Kitty, Ghostty or WezTerm | Images in the picker preview, image files, and Markdown. See [Images](#images) |
 

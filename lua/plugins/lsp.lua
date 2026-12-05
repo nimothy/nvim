@@ -30,10 +30,12 @@ local servers = {
   dockerls = "dockerfile-language-server",
   bashls = "bash-language-server",
   marksman = "marksman",
+  -- nixd is not in mason; it has to be installed another way
+  nixd = has("nixd") and "nixd" or false,
 }
 
 -- formatters for conform, installed alongside
-local tools = { "stylua", "prettier", "shfmt", "clang-format" }
+local tools = { "stylua", "prettier", "shfmt", "clang-format", "nixfmt" }
 if servers.csharp_ls then
   tools[#tools + 1] = "csharpier"
 end
@@ -57,6 +59,14 @@ vim.lsp.config("basedpyright", {
 vim.lsp.config("vtsls", {
   settings = {
     typescript = { inlayHints = { parameterNames = { enabled = "literals" }, functionLikeReturnTypes = { enabled = true } } },
+  },
+})
+
+vim.lsp.config("nixd", {
+  settings = {
+    nixd = {
+      formatting = { command = { "nixfmt" } },
+    },
   },
 })
 

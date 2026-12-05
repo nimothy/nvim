@@ -1,7 +1,7 @@
 local parsers = {
   "bash", "c", "c_sharp", "cpp", "css", "diff", "dockerfile", "git_config", "git_rebase",
   "gitcommit", "gitignore", "go", "gomod", "gosum", "hcl", "html", "javascript", "jsdoc",
-  "json", "lua", "luadoc", "markdown", "markdown_inline", "python", "query", "regex",
+  "json", "lua", "luadoc", "markdown", "markdown_inline", "nix", "python", "query", "regex",
   "rust", "scss", "terraform", "toml", "tsx", "typescript", "vim", "vimdoc", "yaml",
 }
 

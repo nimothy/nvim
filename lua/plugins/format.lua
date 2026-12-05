@@ -20,6 +20,7 @@ require("conform").setup({
     scss = web,
     yaml = web,
     markdown = web,
+    nix = { "nixfmt" },
     sh = { "shfmt" },
     bash = { "shfmt" },
     terraform = { "terraform_fmt" },
