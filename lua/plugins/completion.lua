@@ -1,5 +1,5 @@
 require("blink.cmp").setup({
-  keymap = { preset = "enter" },
+  keymap = { preset = "super-tab" },
   appearance = { nerd_font_variant = "mono" },
   completion = {
     list = { selection = { preselect = true, auto_insert = false } },
