@@ -1,4 +1,4 @@
--- Registers stay separate from the system clipboard; <leader>y / <leader>p reach it.
+-- Yank to the system clipboard by default.
 --   SSH or Zellij  -> OSC 52 copy through the terminal (Alacritty puts it on the Windows clipboard).
 --                     Alacritty won't answer OSC 52 paste requests, so paste falls back to the
 --                     unnamed register; use Ctrl+Shift+V for text from Windows.
@@ -19,3 +19,5 @@ if vim.env.SSH_TTY or vim.env.SSH_CONNECTION or vim.env.ZELLIJ then
 elseif vim.fn.has("wsl") == 1 then
   vim.g.clipboard = "win32yank"
 end
+
+vim.opt.clipboard = "unnamedplus"

@@ -1,8 +1,11 @@
 require("blink.cmp").setup({
-  keymap = { preset = "super-tab" },
+  keymap = {
+    preset = "super-tab",
+    ["<CR>"] = { "accept", "fallback" },
+  },
   appearance = { nerd_font_variant = "mono" },
   completion = {
-    list = { selection = { preselect = true, auto_insert = false } },
+    list = { selection = { preselect = false, auto_insert = false } },
     menu = {
       border = "rounded",
       draw = {
